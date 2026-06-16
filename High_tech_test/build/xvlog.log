@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/f.sv" into library work
+INFO: [VRFC 10-311] analyzing module brightness_contrast
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/tb_f.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_brightness_contrast

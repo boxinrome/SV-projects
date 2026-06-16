@@ -1,0 +1,29 @@
+cmake_minimum_required(VERSION 3.15)
+project(Vivado_XSIM_Sim LANGUAGES NONE)
+
+set(DUT_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/f.sv")
+set(TB_SRCS  "${CMAKE_CURRENT_SOURCE_DIR}/tb_f.sv")
+
+
+set(TOP_MODULE "tb_brightness_contrast")
+set(SNAPSHOT "tb_snapshot")
+
+find_program(XVLOG_PATH xvlog)
+find_program(XELAB_PATH xelab)
+find_program(XSIM_PATH  xsim)
+
+if(NOT XVLOG_PATH OR NOT XELAB_PATH OR NOT XSIM_PATH)
+    message(FATAL_ERROR "Ошибка при поиске утилит vivado для симуляции")
+endif()
+
+add_custom_target(compile
+    COMMAND ${XVLOG_PATH} -sv ${DUT_SRCS} ${TB_SRCS}
+    COMMAND ${XELAB_PATH} -top ${TOP_MODULE} -snapshot ${SNAPSHOT}
+    COMMENT "Компилируем и собираем проект в Vivado XSIM...................."
+)
+
+add_custom_target(sim
+    DEPENDS compile
+    COMMAND ${XSIM_PATH} ${SNAPSHOT} -R   #   R чтобы работал пока не дождется finish в тб 
+    COMMENT "Запускаем симуляциию XSIM.................."
+)
