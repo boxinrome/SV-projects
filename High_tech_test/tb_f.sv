@@ -2,13 +2,12 @@
 
 module tb_brightness_contrast;
 
-    // Параметры модуля
+
     parameter IM_WIDTH           = 8;
     parameter B_WIDTH            = 9;
     parameter K_INT_PART_WIDTH   = 8;
     parameter K_FLOAT_PART_WIDTH = 8;
 
-    // Сигналы
     logic                                                 clk;
     logic                                                 rst_n;
     logic                                                 valid_in;
@@ -18,7 +17,6 @@ module tb_brightness_contrast;
     logic [IM_WIDTH - 1                              : 0] y_out;
     logic                                                 valid_out;
 
-    // Инстанцирование тестируемого модуля (DUT)
     brightness_contrast #(
         .IM_WIDTH          (IM_WIDTH),
         .B_WIDTH           (B_WIDTH),
@@ -35,13 +33,12 @@ module tb_brightness_contrast;
         .valid_out(valid_out)
     );
 
-    // 1. Генерация тактового сигнала (период 10 нс -> 100 МГц)
     initial begin
         clk = 0;
         forever #5 clk = ~clk;
     end
 
-    // 2. Эталонная модель вычисления (программный аналог вашего железа)
+    // РЕференс
     function automatic logic [IM_WIDTH-1:0] get_expected(int x, int k_fixed, int b);
         int shifted_x;
         int mult_res;
@@ -50,17 +47,15 @@ module tb_brightness_contrast;
         
         shifted_x   = x - 128;
         mult_res    = shifted_x * k_fixed;
-        shifted_res = mult_res >>> K_FLOAT_PART_WIDTH; // Арифметический сдвиг вправо
+        shifted_res = mult_res >>> K_FLOAT_PART_WIDTH; 
         final_val   = shifted_res + 128 + b;
         
-        // Сатурация (ограничение)
         if (final_val < 0) return 0;
         if (final_val > 255) return 255;
         return final_val;
     endfunction
 
-    // 3. Линия задержки для автоматической проверки (сдвиговый регистр на 3 такта)
-    // Так как ваш модуль выдает результат через 3 такта, мы задерживаем эталонный ответ на 3 такта.
+    // Тут задерживаю эталонный ответ на два такта
     logic [IM_WIDTH-1:0] expected_delay [0:2];
     logic                valid_delay    [0:2];
 
@@ -71,11 +66,11 @@ module tb_brightness_contrast;
                 valid_delay[i]    <= '0;
             end
         end else begin
-            // Нулевая стадия: считаем ожидаемый ответ прямо сейчас
+
             expected_delay[0] <= valid_in ? get_expected(x_in, k_in, b_in) : '0;
             valid_delay[0]    <= valid_in;
             
-            // Сдвигаем данные по конвейеру симуляции
+
             expected_delay[1] <= expected_delay[0];
             valid_delay[1]    <= valid_delay[0];
             
@@ -84,7 +79,7 @@ module tb_brightness_contrast;
         end
     end
 
-    // 4. Автоматический чекер (Сравнивает выход модуля с задержанным эталоном)
+
     int errors = 0;
     int checked_count = 0;
 
@@ -104,47 +99,39 @@ module tb_brightness_contrast;
         end
     end
 
-    // 5. Блок стимулов (подача входных сигналов)
     initial begin
-        // Начальная инициализация
+
         rst_n    = 0;
         valid_in = 0;
         x_in     = 0;
         b_in     = 0;
         k_in     = 0;
 
-        // Ждем немного и снимаем сброс
         #25 rst_n = 1;
         #10;
 
-        $display("=== СТАРТ СИМУЛЯЦИИ ===");
+        $display("СТАРТ СИМУЛЯЦИИ.......................");
         
-        // --- ТЕСТ: k = 1.75, b = -17 ---
-        // Переводим 1.75 в формат Q8.8 (умножаем на 2^8 = 256)
-        // 1.75 * 256 = 448
+        // тест при k = 1.75, b = -17 
         k_in = 448;
         b_in = -17;
         
         $display("Параметры: k = 1.75 , b = -17");
 
-        // Подаем данные сплошным потоком (по пикселю каждый такт)
         for (int i = 0; i <= 255; i++) begin
             @(posedge clk);
             valid_in <= 1'b1;
             x_in     <= i;
         end
 
-        // Перестаем подавать данные, но ждем, пока конвейер опустеет
         @(posedge clk);
         valid_in <= 1'b0;
         x_in     <= '0;
 
-        // Ждем 10 тактов, чтобы последние данные вышли из модуля
         repeat(10) @(posedge clk);
 
-        // Итоги теста
-        $display("=== ИТОГИ ===");
-        $display("Проверено пикселей: %0d", checked_count);
+        $display("ИТОГИ................................");
+        $display("Проверено : %0d", checked_count);
         if (errors == 0)
             $display("Успешно");
         else

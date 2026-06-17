@@ -24,6 +24,6 @@ add_custom_target(compile
 
 add_custom_target(sim
     DEPENDS compile
-    COMMAND ${XSIM_PATH} ${SNAPSHOT} -R   #   R чтобы работал пока не дождется finish в тб 
+    COMMAND ${XSIM_PATH} ${SNAPSHOT} -R 
     COMMENT "Запускаем симуляциию XSIM.................."
 )

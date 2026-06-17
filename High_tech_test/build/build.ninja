@@ -77,7 +77,7 @@ build rebuild_cache: phony CMakeFiles\rebuild_cache.util
 
 build CMakeFiles\compile | ${cmake_ninja_workdir}CMakeFiles\compile: CUSTOM_COMMAND
   COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Roman\Desktop\sv_prj\SV-projects\High_tech_test\build && C:\AMDDesignTools\2025.2\Vivado\bin\xvlog -sv C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/f.sv C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/tb_f.sv && C:\AMDDesignTools\2025.2\Vivado\bin\xelab -top tb_brightness_contrast -snapshot tb_snapshot"
-  DESC = Компиляция и сборка проекта в Vivado XSIM...
+  DESC = Компилируем и собираем проект в Vivado XSIM....................
 
 
 #############################################
@@ -85,7 +85,7 @@ build CMakeFiles\compile | ${cmake_ninja_workdir}CMakeFiles\compile: CUSTOM_COMM
 
 build CMakeFiles\sim | ${cmake_ninja_workdir}CMakeFiles\sim: CUSTOM_COMMAND || compile
   COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Roman\Desktop\sv_prj\SV-projects\High_tech_test\build && C:\AMDDesignTools\2025.2\Vivado\bin\xsim tb_snapshot -R"
-  DESC = Запуск симуляции XSIM...
+  DESC = Запускаем симуляциию XSIM..................
 
 # =============================================================================
 # Target aliases.

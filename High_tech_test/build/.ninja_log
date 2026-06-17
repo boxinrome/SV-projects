@@ -1,11 +1,11 @@
 # ninja log v5
-2	172	8032381115038679	build.ninja	3f8d41b8a579f114
-2	172	8032381115038679	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/cmake_install.cmake	3f8d41b8a579f114
-1	6297	0	CMakeFiles/compile	3649e71f9e96e2f9
-1	6297	0	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/CMakeFiles/compile	3649e71f9e96e2f9
-6298	14494	0	CMakeFiles/sim	11a564bdec566db8
-6298	14494	0	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/CMakeFiles/sim	11a564bdec566db8
-36	1718	0	CMakeFiles/compile	3649e71f9e96e2f9
-36	1718	0	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/CMakeFiles/compile	3649e71f9e96e2f9
-1752	4214	0	CMakeFiles/sim	11a564bdec566db8
-1752	4214	0	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/CMakeFiles/sim	11a564bdec566db8
+3655	9003	0	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/CMakeFiles/sim	11a564bdec566db8
+3655	9003	0	CMakeFiles/sim	11a564bdec566db8
+12	3654	0	CMakeFiles/compile	3649e71f9e96e2f9
+1	60	8033977981310118	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/cmake_install.cmake	3f8d41b8a579f114
+12	3654	0	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/CMakeFiles/compile	3649e71f9e96e2f9
+1	60	8033977981360160	build.ninja	3f8d41b8a579f114
+16	2257	0	CMakeFiles/compile	3649e71f9e96e2f9
+16	2257	0	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/CMakeFiles/compile	3649e71f9e96e2f9
+2261	5138	0	CMakeFiles/sim	11a564bdec566db8
+2261	5138	0	C:/Users/Roman/Desktop/sv_prj/SV-projects/High_tech_test/build/CMakeFiles/sim	11a564bdec566db8
